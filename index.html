@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>HTML5 API Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%238b5cf6%27/%3E%3Cpath d=%27M10 21l4-10 4 10M11.5 17.5h5M21 11v10%27 stroke=%27white%27 stroke-width=%272.2%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Анимированный фон -->
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- ===================== ШАПКА ===================== -->
+<header class="topbar">
+  <a class="brand" href="#/home" data-nav="home">
+    <span class="brand-logo">
+      <svg viewBox="0 0 32 32" width="28" height="28"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="9" fill="url(#lg)"/><path d="M10 21l4-10 4 10M11.5 17.5h5M21 11v10" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span>HTML5 <b>API Lab</b></span>
+  </a>
+
+  <nav class="nav" id="nav" aria-label="Основная навигация">
+    <span class="nav-pill" id="navPill"></span>
+    <a href="#/home" data-nav="home">Главная</a>
+    <a href="#/history" data-nav="history">История</a>
+    <a href="#/canvas" data-nav="canvas">Canvas</a>
+    <a href="#/worker" data-nav="worker">Web Workers</a>
+  </nav>
+
+  <div class="hist-controls" role="group" aria-label="Навигация по истории">
+    <button class="icon-btn" id="btnBack" title="Назад — history.back()" aria-label="Назад">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="hist-pos" id="histPos" title="Позиция в истории приложения">1 / 1</span>
+    <button class="icon-btn" id="btnForward" title="Вперёд — history.forward()" aria-label="Вперёд">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===================== ГЛАВНАЯ ===================== -->
+  <section class="page" id="page-home" data-page="home">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="badge reveal" style="--i:0"><span class="dot"></span> Практическая работа · Раздел 6</span>
+        <h1 class="reveal" style="--i:1">Три HTML5 API <span class="grad">в одном приложении</span></h1>
+        <p class="lead reveal" style="--i:2">История браузера, графика на Canvas с плавной анимацией через <code>requestAnimationFrame</code> и фоновые вычисления в Web Workers — всё интерактивно, с обработкой ошибок и уведомлениями.</p>
+        <div class="hero-actions reveal" style="--i:3">
+          <button class="btn primary" data-go="canvas">Открыть Canvas
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn ghost" data-go="worker">Запустить воркер</button>
+        </div>
+      </div>
+      <div class="hero-visual reveal" style="--i:2">
+        <canvas id="heroCanvas" aria-label="Декоративная анимация"></canvas>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal" style="--i:3" data-go="history" tabindex="0">
+        <div class="card-icon c1">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="card-num">01</span>
+        <h3>История браузера</h3>
+        <p>pushState, popstate, replaceState, кнопки «Назад» и «Вперёд», стек переходов и журнал событий.</p>
+        <span class="card-link">Перейти →</span>
+      </article>
+      <article class="card reveal" style="--i:4" data-go="canvas" tabindex="0">
+        <div class="card-icon c2">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <span class="card-num">02</span>
+        <h3>Графика и анимация</h3>
+        <p>Рисование кистью и фигурами, отмена действий, экспорт в PNG. Физика шаров с гравитацией и столкновениями.</p>
+        <span class="card-link">Перейти →</span>
+      </article>
+      <article class="card reveal" style="--i:5" data-go="worker" tabindex="0">
+        <div class="card-icon c3">
+          <svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="9" width="6" height="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <span class="card-num">03</span>
+        <h3>Web Workers</h3>
+        <p>Простые числа, Фибоначчи, π методом Монте-Карло, фрактал Мандельброта — в фоне, без зависаний интерфейса.</p>
+        <span class="card-link">Перейти →</span>
+      </article>
+    </div>
+
+    <div class="panel checklist reveal" style="--i:6">
+      <h2>Что реализовано по заданию</h2>
+      <div class="check-grid">
+        <div>
+          <h4><span class="num">1</span> История браузера</h4>
+          <ul>
+            <li>Навигация между страницами через <code>history.pushState</code></li>
+            <li>Обработка <code>popstate</code> (в том числе системные кнопки браузера и Alt+←/→)</li>
+            <li>Кнопки «Назад» и «Вперёд» в шапке и на странице истории</li>
+            <li>Стек переходов, журнал событий, <code>replaceState</code>, <code>history.go(n)</code></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span class="num">2</span> Графика и анимация</h4>
+          <ul>
+            <li>Canvas API: кисть, ластик, линия, прямоугольник, эллипс</li>
+            <li>Отмена/повтор, очистка, сохранение в PNG</li>
+            <li>Анимация на <code>requestAnimationFrame</code> с учётом времени кадра</li>
+            <li>Физика: гравитация, столкновения, «магнит» мышью</li>
+          </ul>
+        </div>
+        <div>
+          <h4><span class="num">3</span> Web Workers</h4>
+          <ul>
+            <li>Отдельный файл <code>worker.js</code> для вычислений в фоне</li>
+            <li>4 тяжёлые задачи с прогрессом и результатами</li>
+            <li>Сравнение с запуском в основном потоке</li>
+            <li>Остановка через <code>terminate()</code></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span class="num">4</span> Дополнительно</h4>
+          <ul>
+            <li>Интерфейс для каждой темы: кнопки, инструменты, поля ввода</li>
+            <li>Проверка ввода, обработка ошибок, уведомления об успехе</li>
+            <li>Оптимизация: пауза анимации в фоне, сетка для столкновений, заготовленные спрайты, Transferable</li>
+            <li>Адаптивная вёрстка, учёт <code>prefers-reduced-motion</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ИСТОРИЯ ===================== -->
+  <section class="page" id="page-history" data-page="history">
+    <header class="page-head reveal" style="--i:0">
+      <span class="eyebrow">01 · History API</span>
+      <h2>История браузера</h2>
+      <p>Каждый переход по меню создаёт запись через <code>pushState</code>. Кнопки «Назад»/«Вперёд» вызывают <code>history.back()</code> и <code>history.forward()</code>, а приложение реагирует на событие <code>popstate</code>.</p>
+    </header>
+
+    <div class="grid-2">
+      <div class="panel reveal" style="--i:1">
+        <h3>Управление историей</h3>
+        <div class="big-nav">
+          <button class="btn big" id="hBack">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Назад
+          </button>
+          <button class="btn big" id="hForward">
+            Вперёд
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="btn-row">
+          <button class="btn small" id="hGoBack2">history.go(-2)</button>
+          <button class="btn small" id="hGoFwd2">history.go(+2)</button>
+          <button class="btn small" id="hRandom">Случайная страница</button>
+          <button class="btn small ghost" id="hReplace">replaceState: отметка</button>
+        </div>
+        <dl class="kv">
+          <dt>URL</dt><dd><code id="hUrl">—</code></dd>
+          <dt>history.length</dt><dd><code id="hLen">—</code></dd>
+          <dt>Позиция</dt><dd><code id="hIdx">—</code></dd>
+          <dt>history.state</dt><dd><pre id="hState">—</pre></dd>
+        </dl>
+      </div>
+
+      <div class="panel reveal" style="--i:2">
+        <h3>Стек переходов <span class="muted small">(нажмите, чтобы перейти)</span></h3>
+        <ol class="timeline" id="hStack"></ol>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="--i:3">
+      <div class="panel-head">
+        <h3>Журнал событий</h3>
+        <button class="btn small ghost" id="hClearLog">Очистить</button>
+      </div>
+      <ul class="log" id="hLog"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== CANVAS ===================== -->
+  <section class="page" id="page-canvas" data-page="canvas">
+    <header class="page-head reveal" style="--i:0">
+      <span class="eyebrow">02 · Canvas API + requestAnimationFrame</span>
+      <h2>Графика и анимация</h2>
+      <p>Рисуйте на холсте или переключитесь на анимацию: физика шаров считается по реальному времени кадра, поэтому скорость не зависит от частоты экрана.</p>
+    </header>
+
+    <div class="tabs reveal" style="--i:1" role="tablist">
+      <button class="tab active" role="tab" data-tab="draw" aria-selected="true">Рисование</button>
+      <button class="tab" role="tab" data-tab="anim" aria-selected="false">Анимация</button>
+      <span class="tab-ink" id="tabInk"></span>
+    </div>
+
+    <!-- Рисование -->
+    <div class="tab-panel active reveal" style="--i:2" id="tab-draw" role="tabpanel">
+      <div class="toolbar">
+        <div class="tool-group" id="tools">
+          <button class="tool active" data-tool="brush" title="Кисть (B)"><svg viewBox="0 0 24 24"><path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg></button>
+          <button class="tool" data-tool="eraser" title="Ластик (E)"><svg viewBox="0 0 24 24"><path d="M20 20H7L3 16a2 2 0 0 1 0-2.83L13.17 3a2 2 0 0 1 2.83 0L21 8a2 2 0 0 1 0 2.83L11 20M6 11l7 7"/></svg></button>
+          <button class="tool" data-tool="line" title="Линия (L)"><svg viewBox="0 0 24 24"><path d="M5 19L19 5"/></svg></button>
+          <button class="tool" data-tool="rect" title="Прямоугольник (R), Shift — квадрат"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg></button>
+          <button class="tool" data-tool="ellipse" title="Эллипс (C), Shift — круг"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="6.5"/></svg></button>
+        </div>
+
+        <div class="tool-group swatches" id="swatches">
+          <button class="swatch active" style="--c:#8b5cf6" data-color="#8b5cf6" title="Фиолетовый"></button>
+          <button class="swatch" style="--c:#22d3ee" data-color="#22d3ee" title="Бирюзовый"></button>
+          <button class="swatch" style="--c:#34d399" data-color="#34d399" title="Зелёный"></button>
+          <button class="swatch" style="--c:#fbbf24" data-color="#fbbf24" title="Жёлтый"></button>
+          <button class="swatch" style="--c:#f87171" data-color="#f87171" title="Красный"></button>
+          <button class="swatch" style="--c:#f5f7ff" data-color="#f5f7ff" title="Белый"></button>
+          <label class="color-pick" title="Свой цвет"><input type="color" id="dColor" value="#8b5cf6"></label>
+        </div>
+
+        <label class="range">Размер
+          <input type="range" id="dSize" min="1" max="60" value="6">
+          <output id="dSizeOut">6</output>
+        </label>
+
+        <label class="switch"><input type="checkbox" id="dFill"><span class="sw"></span>Заливка</label>
+
+        <div class="tool-group">
+          <button class="tool" id="dUndo" title="Отменить (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+          <button class="tool" id="dRedo" title="Повторить (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+          <button class="tool" id="dClear" title="Очистить холст"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
+          <button class="tool accent" id="dSave" title="Сохранить PNG"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="drawWrap">
+        <canvas id="drawCanvas"></canvas>
+        <div class="brush-cursor" id="brushCursor"></div>
+        <div class="canvas-hint">B / E / L / R / C — инструменты · Ctrl+Z — отмена · Shift — ровные фигуры</div>
+      </div>
+    </div>
+
+    <!-- Анимация -->
+    <div class="tab-panel" id="tab-anim" role="tabpanel">
+      <div class="toolbar">
+        <button class="btn primary small" id="aToggle">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path id="aToggleIcon" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>
+          <span>Пауза</span>
+        </button>
+        <label class="range">Шаров
+          <input type="range" id="aCount" min="1" max="600" value="120">
+          <output id="aCountOut">120</output>
+        </label>
+        <label class="range">Скорость
+          <input type="range" id="aSpeed" min="0.1" max="3" step="0.1" value="1">
+          <output id="aSpeedOut">1.0×</output>
+        </label>
+        <label class="switch"><input type="checkbox" id="aGravity" checked><span class="sw"></span>Гравитация</label>
+        <label class="switch"><input type="checkbox" id="aCollide" checked><span class="sw"></span>Столкновения</label>
+        <label class="switch"><input type="checkbox" id="aTrails" checked><span class="sw"></span>Шлейф</label>
+        <button class="btn small" id="aShake">Встряхнуть</button>
+        <button class="btn small ghost" id="aReset">Сброс</button>
+      </div>
+
+      <div class="canvas-wrap anim" id="animWrap">
+        <canvas id="animCanvas"></canvas>
+        <div class="hud">
+          <span>FPS <b id="aFps">0</b></span>
+          <span>Кадр <b id="aMs">0</b> мс</span>
+          <span>Объектов <b id="aObjs">0</b></span>
+          <span>Проверок <b id="aChecks">0</b></span>
+        </div>
+        <div class="canvas-hint">Клик — добавить шары · Зажмите кнопку мыши — магнит</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WEB WORKERS ===================== -->
+  <section class="page" id="page-worker" data-page="worker">
+    <header class="page-head reveal" style="--i:0">
+      <span class="eyebrow">03 · Web Workers</span>
+      <h2>Вычисления в фоне</h2>
+      <p>Выберите задачу и запустите её в воркере: интерфейс останется отзывчивым. Для сравнения запустите её же в основном потоке и посмотрите, как замрёт индикатор справа.</p>
+    </header>
+
+    <div class="grid-2 worker-grid">
+      <div class="panel reveal" style="--i:1">
+        <h3>Задача</h3>
+        <div class="segmented" id="taskSeg" role="tablist">
+          <button class="seg active" data-task="primes">Простые числа</button>
+          <button class="seg" data-task="fib">Фибоначчи</button>
+          <button class="seg" data-task="pi">π Монте-Карло</button>
+          <button class="seg" data-task="mandelbrot">Мандельброт</button>
+          <span class="seg-ink" id="segInk"></span>
+        </div>
+
+        <form id="taskForm" novalidate autocomplete="off">
+          <div class="fields active" data-for="primes">
+            <p class="task-desc">Решето Эратосфена: подсчёт всех простых чисел от 2 до N.</p>
+            <div class="field">
+              <label for="f-primes-n">N (от 2 до 50 000 000)</label>
+              <input class="input" id="f-primes-n" data-task="primes" data-key="n" inputmode="numeric" value="50 000 000">
+              <span class="field-err"></span>
+            </div>
+          </div>
+
+          <div class="fields" data-for="fib">
+            <p class="task-desc">N-е число Фибоначчи в длинной арифметике (BigInt) — может содержать десятки тысяч цифр.</p>
+            <div class="field">
+              <label for="f-fib-n">N (от 1 до 300 000)</label>
+              <input class="input" id="f-fib-n" data-task="fib" data-key="n" inputmode="numeric" value="300 000">
+              <span class="field-err"></span>
+            </div>
+          </div>
+
+          <div class="fields" data-for="pi">
+            <p class="task-desc">Оценка числа π случайными точками в квадрате: доля попавших в круг ≈ π/4.</p>
+            <div class="field">
+              <label for="f-pi-n">Количество точек (от 1 000 до 500 000 000)</label>
+              <input class="input" id="f-pi-n" data-task="pi" data-key="n" inputmode="numeric" value="200 000 000">
+              <span class="field-err"></span>
+            </div>
+          </div>
+
+          <div class="fields" data-for="mandelbrot">
+            <p class="task-desc">Расчёт фрактала попиксельно. Готовое изображение передаётся из воркера без копирования (Transferable). Клик по картинке — приближение.</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-m-w">Ширина (100–2400)</label>
+                <input class="input" id="f-m-w" data-task="mandelbrot" data-key="width" inputmode="numeric" value="1200">
+                <span class="field-err"></span>
+              </div>
+              <div class="field">
+                <label for="f-m-h">Высота (100–1600)</label>
+                <input class="input" id="f-m-h" data-task="mandelbrot" data-key="height" inputmode="numeric" value="720">
+                <span class="field-err"></span>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-m-it">Итераций (10–10 000)</label>
+                <input class="input" id="f-m-it" data-task="mandelbrot" data-key="maxIter" inputmode="numeric" value="2000">
+                <span class="field-err"></span>
+              </div>
+              <div class="field">
+                <label for="f-m-preset">Область</label>
+                <select class="input" id="f-m-preset">
+                  <option value="full">Полный вид</option>
+                  <option value="seahorse">Долина морских коньков</option>
+                  <option value="spiral">Спираль</option>
+                  <option value="elephant">Долина слонов</option>
+                  <option value="custom" hidden>Своя (после приближения)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="btn-row run-row">
+          <button class="btn primary" id="wRun">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>
+            Запустить в воркере
+          </button>
+          <button class="btn warn" id="wRunMain" title="Для сравнения: страница зависнет на время расчёта">В основном потоке</button>
+          <button class="btn danger" id="wStop" disabled>
+            <svg viewBox="0 0 24 24" width="14" height="14"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>
+            Остановить
+          </button>
+          <button class="btn ghost small" id="wCrash" title="Отправить воркеру задачу, которая завершится ошибкой">Тест ошибки</button>
+        </div>
+
+        <div class="progress" id="wProgress"><div class="bar" id="wBar"></div></div>
+        <div class="status-line">
+          <span class="status idle" id="wStatus"><i></i><span>Ожидание</span></span>
+          <span class="mono" id="wElapsed">0 мс</span>
+        </div>
+        <div class="worker-mode" id="wMode">Воркер: инициализация…</div>
+      </div>
+
+      <div class="panel reveal" style="--i:2">
+        <h3>Отзывчивость основного потока</h3>
+        <p class="muted">Шарик двигается через <code>requestAnimationFrame</code>. Если основной поток занят, он замирает, а пауза между кадрами резко растёт.</p>
+        <div class="pulse-track" id="pulseTrack"><span class="pulse-dot" id="pulseDot"></span></div>
+        <div class="stats-row">
+          <div class="stat"><span>FPS</span><b id="rFps">—</b></div>
+          <div class="stat"><span>Макс. пауза за 2 с</span><b id="rLag">—</b></div>
+          <div class="stat"><span>Состояние</span><b id="rState">—</b></div>
+        </div>
+        <input class="input" placeholder="Попробуйте печатать здесь во время вычислений…" aria-label="Поле для проверки отзывчивости">
+      </div>
+    </div>
+
+    <div class="panel result-panel reveal" style="--i:3" id="wResultPanel">
+      <h3>Результат</h3>
+      <div class="result empty" id="wResult">Запустите задачу — результат появится здесь.</div>
+      <div class="mandel-wrap" id="mandelWrap" hidden>
+        <canvas id="mandelCanvas" title="Клик — приблизить в 2,5 раза"></canvas>
+        <div class="mandel-hint">Клик — приблизить ×2.5 · Правый клик — отдалить</div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="--i:4">
+      <div class="panel-head">
+        <h3>История запусков</h3>
+        <button class="btn small ghost" id="wClearRuns">Очистить</button>
+      </div>
+      <div class="table-wrap">
+        <table class="runs">
+          <thead><tr><th>#</th><th>Задача</th><th>Параметры</th><th>Где</th><th>Время</th><th>Статус</th></tr></thead>
+          <tbody id="wRuns"><tr class="empty-row"><td colspan="6">Пока нет запусков</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  HTML5 API Lab · History API · Canvas · Web Workers — системные кнопки браузера и Alt+← / Alt+→ тоже работают
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/worker-core.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
